@@ -11,6 +11,7 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as Photos123Import } from './routes/photos123'
 import { Route as HelpImport } from './routes/help'
 import { Route as PublicImport } from './routes/_public'
 import { Route as PublicIndexImport } from './routes/_public/index'
@@ -22,6 +23,12 @@ import { Route as PublicBlogIndexImport } from './routes/_public/blog.index'
 import { Route as PublicBlogSplatImport } from './routes/_public/blog.$'
 
 // Create/Update Routes
+
+const Photos123Route = Photos123Import.update({
+  id: '/photos123',
+  path: '/photos123',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const HelpRoute = HelpImport.update({
   id: '/help',
@@ -92,6 +99,13 @@ declare module '@tanstack/react-router' {
       path: '/help'
       fullPath: '/help'
       preLoaderRoute: typeof HelpImport
+      parentRoute: typeof rootRoute
+    }
+    '/photos123': {
+      id: '/photos123'
+      path: '/photos123'
+      fullPath: '/photos123'
+      preLoaderRoute: typeof Photos123Import
       parentRoute: typeof rootRoute
     }
     '/_public/about': {
@@ -184,6 +198,7 @@ const PublicRouteWithChildren =
 export interface FileRoutesByFullPath {
   '': typeof PublicRouteWithChildren
   '/help': typeof HelpRoute
+  '/photos123': typeof Photos123Route
   '/about': typeof PublicAboutRoute
   '/blog': typeof PublicBlogRouteWithChildren
   '/projects': typeof PublicProjectsRoute
@@ -195,6 +210,7 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/help': typeof HelpRoute
+  '/photos123': typeof Photos123Route
   '/about': typeof PublicAboutRoute
   '/projects': typeof PublicProjectsRoute
   '/uses': typeof PublicUsesRoute
@@ -207,6 +223,7 @@ export interface FileRoutesById {
   __root__: typeof rootRoute
   '/_public': typeof PublicRouteWithChildren
   '/help': typeof HelpRoute
+  '/photos123': typeof Photos123Route
   '/_public/about': typeof PublicAboutRoute
   '/_public/blog': typeof PublicBlogRouteWithChildren
   '/_public/projects': typeof PublicProjectsRoute
@@ -221,6 +238,7 @@ export interface FileRouteTypes {
   fullPaths:
     | ''
     | '/help'
+    | '/photos123'
     | '/about'
     | '/blog'
     | '/projects'
@@ -229,11 +247,20 @@ export interface FileRouteTypes {
     | '/blog/$'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/help' | '/about' | '/projects' | '/uses' | '/' | '/blog/$' | '/blog'
+  to:
+    | '/help'
+    | '/photos123'
+    | '/about'
+    | '/projects'
+    | '/uses'
+    | '/'
+    | '/blog/$'
+    | '/blog'
   id:
     | '__root__'
     | '/_public'
     | '/help'
+    | '/photos123'
     | '/_public/about'
     | '/_public/blog'
     | '/_public/projects'
@@ -247,11 +274,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   PublicRoute: typeof PublicRouteWithChildren
   HelpRoute: typeof HelpRoute
+  Photos123Route: typeof Photos123Route
 }
 
 const rootRouteChildren: RootRouteChildren = {
   PublicRoute: PublicRouteWithChildren,
   HelpRoute: HelpRoute,
+  Photos123Route: Photos123Route,
 }
 
 export const routeTree = rootRoute
@@ -265,7 +294,8 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/_public",
-        "/help"
+        "/help",
+        "/photos123"
       ]
     },
     "/_public": {
@@ -280,6 +310,9 @@ export const routeTree = rootRoute
     },
     "/help": {
       "filePath": "help.tsx"
+    },
+    "/photos123": {
+      "filePath": "photos123.tsx"
     },
     "/_public/about": {
       "filePath": "_public/about.tsx",
